@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Links</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="links-icon.png">
+<link rel="apple-touch-icon" href="links-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  // Apply the saved theme before first paint (shared with index.html).
+  try { var t = localStorage.getItem('m8-theme-v2'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<style>
+  :root, [data-theme="tokyo"]{
+    --bg:#1a1b26; --bg-soft:#16161e; --surface:#24283b; --surface-2:#2f334d;
+    --border:rgba(192,202,245,.12); --border-strong:rgba(192,202,245,.24);
+    --text-1:#c0caf5; --text-2:#a9b1d6; --text-3:#8089b8;
+    --accent:#7aa2f7; --accent-text:#7aa2f7; --good:#9ece6a;
+    --shadow-lg:0 18px 44px rgba(0,0,0,.5);
+  }
+  [data-theme="coral"]{
+    --bg:#F5F0E8; --bg-soft:#EDE6DA; --surface:#FFFDF7; --surface-2:#F0EAE0;
+    --border:rgba(26,26,26,.10); --border-strong:rgba(26,26,26,.20);
+    --text-1:#1A1A1A; --text-2:#5E5A52; --text-3:#6B665D;
+    --accent:#E85D5D; --accent-text:#B23A3A; --good:#2F6B4F;
+    --shadow-lg:0 18px 44px rgba(26,26,26,.12);
+  }
+  [data-theme="purple"]{
+    --bg:#E8ECF1; --bg-soft:#DDE2E9; --surface:#F7F9FB; --surface-2:#EEF1F5;
+    --border:rgba(20,16,31,.10); --border-strong:rgba(20,16,31,.20);
+    --text-1:#14101F; --text-2:#4E5361; --text-3:#5E6372;
+    --accent:#3D007A; --accent-text:#3D007A; --good:#2E6E4C;
+    --shadow-lg:0 18px 44px rgba(20,16,31,.12);
+  }
+  [data-theme="lime"]{
+    --bg:#06110D; --bg-soft:#040B08; --surface:#0E1E17; --surface-2:#142A20;
+    --border:rgba(234,245,238,.10); --border-strong:rgba(234,245,238,.22);
+    --text-1:#EAF5EE; --text-2:#B4C7BD; --text-3:#7F978B;
+    --accent:#C8FF00; --accent-text:#C8FF00; --good:#7FE0B0;
+    --shadow-lg:0 18px 44px rgba(0,0,0,.6);
+  }
+  [data-theme="violet"]{
+    --bg:#DFF6FF; --bg-soft:#D0EEFA; --surface:#F5FCFF; --surface-2:#E9F7FD;
+    --border:rgba(14,11,43,.10); --border-strong:rgba(14,11,43,.20);
+    --text-1:#0E0B2B; --text-2:#46506A; --text-3:#56607A;
+    --accent:#5F2CFF; --accent-text:#4A1FD6; --good:#0F7B5A;
+    --shadow-lg:0 18px 44px rgba(14,11,43,.12);
+  }
+
+  :root{
+    --font-sans:'IBM Plex Sans', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    --font-mono:'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+    --ease:cubic-bezier(.16,1,.3,1);
+    --maxw:1120px;
+    --pad:clamp(20px, 6vw, 96px);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  [hidden]{display:none !important;}
+  body{
+    margin:0; min-height:100vh; background:var(--bg); color:var(--text-1);
+    font-family:var(--font-sans); font-size:16px; line-height:1.5; letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased; padding-bottom:env(safe-area-inset-bottom);
+  }
+  h1,h2,p{margin:0;}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding-left:var(--pad); padding-right:var(--pad);}
+
+  .strip{border-bottom:1px solid var(--border); background:var(--bg-soft); padding-top:env(safe-area-inset-top);}
+  .strip__row{display:flex; align-items:center; justify-content:space-between; min-height:44px; gap:16px;
+    font-family:var(--font-mono); font-size:12px; color:var(--text-3);}
+  .themes{display:flex; gap:10px;}
+  .theme-btn{width:22px; height:22px; padding:0; border-radius:50%; cursor:pointer; display:flex; overflow:hidden;
+    border:1.5px solid var(--border-strong); background:none;}
+  .theme-btn span{flex:1; height:100%;}
+  .theme-btn[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bg-soft), 0 0 0 3.5px var(--accent);}
+
+  .btn{min-height:44px; padding:0 16px; border-radius:8px; border:1px solid var(--border-strong); background:var(--surface);
+    color:var(--text-1); font:500 15px var(--font-sans); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center;}
+  .btn:hover{border-color:var(--accent);}
+  .btn--main{background:var(--accent); border-color:var(--accent); color:var(--bg); font-weight:600;}
+  .btn:disabled{opacity:.55; cursor:default;}
+  .btns{display:flex; flex-wrap:wrap; gap:10px;}
+
+  label{display:block; font-size:14px; font-weight:500; color:var(--text-2); margin-bottom:14px;}
+  input{display:block; width:100%; min-height:46px; margin-top:6px; padding:0 14px; border-radius:8px; border:1px solid var(--border-strong);
+    background:var(--bg-soft); color:var(--text-1); font:400 16px var(--font-sans);}
+  input::placeholder{color:var(--text-3); opacity:1;}
+  .error{color:var(--accent-text); font-weight:500; font-size:15px; margin-bottom:14px;}
+  .error:empty{display:none;}
+
+  .gate{max-width:440px; padding-top:clamp(40px, 12vh, 120px); padding-bottom:48px;}
+  .gate h1{font-size:32px; line-height:1.15; letter-spacing:-.02em; margin-bottom:12px;}
+  .gate p.info{color:var(--text-2); margin-bottom:20px;}
+
+  .bar{display:flex; gap:10px; align-items:center; padding:24px 0;}
+  .bar input{margin:0; flex:1; min-width:0;}
+  .notice{display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding:14px 16px; margin-bottom:24px;
+    border:1px solid var(--accent); border-radius:8px; background:var(--surface); font-size:15px;}
+  .notice p{flex:1 1 240px;}
+  .tools{margin-bottom:24px;}
+
+  .group{margin-bottom:32px;}
+  .group__head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px;}
+  .group h2{font-size:18px; font-weight:600; line-height:1.3; overflow-wrap:anywhere;}
+  .items{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap:10px;}
+  .item{display:flex; flex-direction:column; min-width:0; background:var(--surface); border:1px solid var(--border); border-radius:8px;}
+  .item:hover{border-color:var(--accent);}
+  .item a{display:flex; align-items:center; gap:12px; min-height:60px; padding:10px 14px; color:inherit; text-decoration:none; min-width:0;}
+  .item__tile{flex:none; width:34px; height:34px; border-radius:8px; display:grid; place-items:center; background:var(--surface-2);
+    color:var(--accent-text); font:700 15px var(--font-mono);}
+  .item__text{min-width:0;}
+  .item__text b,.item__text small{display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .item__text b{font-weight:600;}
+  .item__text small{font-size:13px; color:var(--text-3);}
+  .mini{display:flex; gap:2px;}
+  .item .mini{border-top:1px solid var(--border); padding:2px 6px;}
+  .mini button{min-width:44px; min-height:44px; padding:0 8px; border:0; background:none; color:var(--text-2); font:500 14px var(--font-sans); cursor:pointer;}
+  .mini button:hover{color:var(--accent-text);}
+  .mini button:disabled{opacity:.35; cursor:default;}
+  .empty{color:var(--text-2); padding:24px 0;}
+
+  dialog{width:min(480px, calc(100vw - 32px)); max-height:calc(100vh - 32px); overflow:auto; padding:24px; border:1px solid var(--border-strong); border-radius:12px;
+    background:var(--surface); color:var(--text-1); box-shadow:var(--shadow-lg);}
+  dialog::backdrop{background:rgba(0,0,0,.55);}
+  dialog h2{font-size:21px; line-height:1.3; margin-bottom:16px;}
+  dialog ol{margin:0 0 20px; padding-left:22px; color:var(--text-2);}
+  dialog li{margin-bottom:14px;}
+  dialog li .btn{margin-top:8px;}
+  dialog p{color:var(--text-2); margin-bottom:16px;}
+  dialog p.error{color:var(--accent-text);}
+  .vh{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <div class="wrap strip__row">
+    <span>m8 links</span>
+    <div class="themes" role="group" aria-label="Farbschema">
+      <button class="theme-btn" type="button" data-theme-id="tokyo" aria-label="Tokyo Night"><span style="background:#7aa2f7"></span><span style="background:#1a1b26"></span></button>
+      <button class="theme-btn" type="button" data-theme-id="coral" aria-label="Koralle und Creme"><span style="background:#E85D5D"></span><span style="background:#F5F0E8"></span></button>
+      <button class="theme-btn" type="button" data-theme-id="purple" aria-label="Lila und Hellgrau"><span style="background:#3D007A"></span><span style="background:#E8ECF1"></span></button>
+      <button class="theme-btn" type="button" data-theme-id="lime" aria-label="Limette und Dunkelgrün"><span style="background:#C8FF00"></span><span style="background:#06110D"></span></button>
+      <button class="theme-btn" type="button" data-theme-id="violet" aria-label="Violett und Eisblau"><span style="background:#5F2CFF"></span><span style="background:#DFF6FF"></span></button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="wrap gate" id="offline" hidden>
+    <h1>Keine Verbindung</h1>
+    <p class="info">Die Linkliste konnte nicht geladen werden.</p>
+    <button class="btn btn--main" type="button" id="retry">Erneut versuchen</button>
+  </section>
+
+  <section class="wrap gate" id="unlock" hidden>
+    <h1>Links entsperren</h1>
+    <p class="info">Das Passwort brauchst du auf diesem Gerät nur einmal.</p>
+    <form id="unlockForm">
+      <input class="vh" type="text" name="username" autocomplete="username" value="links" tabindex="-1" aria-hidden="true" readonly>
+      <label>Passwort<input type="password" name="password" id="unlockPw" autocomplete="current-password" required></label>
+      <p class="error" role="alert"></p>
+      <button class="btn btn--main" type="submit">Entsperren</button>
+    </form>
+  </section>
+
+  <section class="wrap gate" id="setup" hidden>
+    <h1>Linkliste anlegen</h1>
+    <p class="info">Es ist noch keine Liste veröffentlicht. Lege sie nur auf einem Gerät an. Auf den anderen gibst du später dasselbe Passwort ein.</p>
+    <form id="setupForm">
+      <input class="vh" type="text" name="username" autocomplete="username" value="links" tabindex="-1" aria-hidden="true" readonly>
+      <label>Neues Passwort (mindestens 14 Zeichen)<input type="password" name="password" autocomplete="new-password" minlength="14" required></label>
+      <label>Passwort wiederholen<input type="password" name="repeat" autocomplete="new-password" required></label>
+      <p class="info">Speichere es im Passwortmanager. Ohne Passwort lässt sich die Liste nicht wiederherstellen.</p>
+      <p class="error" role="alert"></p>
+      <button class="btn btn--main" type="submit">Liste anlegen</button>
+    </form>
+  </section>
+
+  <section class="wrap" id="app" hidden>
+    <h1 class="vh">Links</h1>
+    <div class="bar">
+      <input type="search" id="search" placeholder="Suchen" aria-label="Links durchsuchen" autocomplete="off" autocapitalize="off">
+      <button class="btn" type="button" id="editToggle" aria-pressed="false">Bearbeiten</button>
+    </div>
+    <div class="notice" id="draftNotice" hidden>
+      <p id="draftText"></p>
+      <div class="btns">
+        <button class="btn" type="button" id="discard">Verwerfen</button>
+        <button class="btn btn--main" type="button" id="publish">Veröffentlichen</button>
+      </div>
+    </div>
+    <div class="btns tools" id="tools" hidden>
+      <button class="btn btn--main" type="button" id="addLink">Link hinzufügen</button>
+      <button class="btn" type="button" id="changePw">Passwort ändern</button>
+      <button class="btn" type="button" id="forget">Gerät sperren</button>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+
+<dialog id="linkDialog" aria-labelledby="linkTitle">
+  <form id="linkForm">
+    <h2 id="linkTitle"></h2>
+    <label>Adresse<input name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="beispiel.de" required></label>
+    <label>Name<input name="title" type="text" autocomplete="off" placeholder="Leer lassen für die Domain"></label>
+    <label>Kategorie<input name="group" type="text" list="groupNames" autocomplete="off" placeholder="Allgemein"></label>
+    <datalist id="groupNames"></datalist>
+    <p class="error" role="alert"></p>
+    <div class="btns"><button class="btn btn--main" type="submit">Speichern</button><button class="btn" type="button" data-close>Abbrechen</button></div>
+  </form>
+</dialog>
+
+<dialog id="pwDialog" aria-labelledby="pwTitle">
+  <form id="pwForm">
+    <h2 id="pwTitle">Passwort ändern</h2>
+    <p>Nach dem Veröffentlichen fragt jedes andere Gerät nach dem neuen Passwort. Ältere Fassungen im Git-Verlauf bleiben mit dem alten lesbar.</p>
+    <input class="vh" type="text" name="username" autocomplete="username" value="links" tabindex="-1" aria-hidden="true" readonly>
+    <label>Neues Passwort (mindestens 14 Zeichen)<input type="password" name="password" autocomplete="new-password" minlength="14" required></label>
+    <label>Passwort wiederholen<input type="password" name="repeat" autocomplete="new-password" required></label>
+    <p class="error" role="alert"></p>
+    <div class="btns"><button class="btn btn--main" type="submit">Ändern</button><button class="btn" type="button" data-close>Abbrechen</button></div>
+  </form>
+</dialog>
+
+<dialog id="publishDialog" aria-labelledby="publishTitle">
+  <h2 id="publishTitle">Veröffentlichen</h2>
+  <ol>
+    <li>Verschlüsselte Liste kopieren.<br><button class="btn" type="button" id="copyData">Kopieren</button></li>
+    <li><span id="ghStep"></span><br><a class="btn" id="ghLink" target="_blank" rel="noopener noreferrer">GitHub öffnen</a></li>
+    <li>Auf GitHub „Commit changes“ wählen. Nach ein paar Minuten ist die Liste auf allen Geräten aktuell.</li>
+  </ol>
+  <p>Oder die Datei <button class="btn" type="button" id="download">herunterladen</button> und ins Repo hochladen.</p>
+  <button class="btn" type="button" data-close>Schließen</button>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+  /* The list lives in links-data.json, encrypted with AES-256-GCM. The key is derived from the
+     password with PBKDF2 and stored per device as a non-extractable key in IndexedDB.
+     Edits stay on the device as an encrypted draft until links-data.json is committed. */
+  const DATA_FILE = 'links-data.json';
+  const REPO = 'https://github.com/m8ai/m8ai.github.io';
+  const ITERATIONS = 1000000;
+  const CACHE = 'm8-links-cache', DRAFT = 'm8-links-draft';
+  const $ = id => document.getElementById(id);
+
+  let remote = null;      // published vault
+  let draft = null;       // { base: iv of the published vault it started from, vault }
+  let session = null;     // { key, salt, iter }
+  let data = { groups: [] };
+  let editing = false;
+  let target = null;      // link being edited: { g, l }
+
+  // ---------- storage ----------
+  const store = {
+    get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v){ localStorage.setItem(k, JSON.stringify(v)); },
+    del(k){ try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  function keyStore(mode, run){
+    return new Promise((resolve, reject) => {
+      const open = indexedDB.open('m8-links', 1);
+      open.onupgradeneeded = () => open.result.createObjectStore('keys');
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        const db = open.result;
+        const tx = db.transaction('keys', mode);
+        const req = run(tx.objectStore('keys'));
+        tx.oncomplete = () => { db.close(); resolve(req.result); };
+        tx.onabort = tx.onerror = () => { db.close(); reject(tx.error); };
+      };
+    });
+  }
+  const loadKey = () => keyStore('readonly', s => s.get('main')).catch(() => null);
+  const saveKey = v => keyStore('readwrite', s => s.put(v, 'main')).catch(() => {});
+  const dropKey = () => keyStore('readwrite', s => s.delete('main'));
+
+  // ---------- crypto ----------
+  const toB64 = buf => { let s = ''; new Uint8Array(buf).forEach(b => { s += String.fromCharCode(b); }); return btoa(s); };
+  const fromB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+  async function deriveSession(password, salt, iter){
+    const raw = await crypto.subtle.importKey('raw', new TextEncoder().encode(password.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name:'PBKDF2', hash:'SHA-256', salt:fromB64(salt), iterations:iter },
+      raw, { name:'AES-GCM', length:256 }, false, ['encrypt','decrypt']);
+    return { key, salt, iter };
+  }
+  const newSession = pw => deriveSession(pw, toB64(crypto.getRandomValues(new Uint8Array(16))), ITERATIONS);
+  async function encrypt(value, s){
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, s.key, new TextEncoder().encode(JSON.stringify(value)));
+    return { v:1, iter:s.iter, salt:s.salt, iv:toB64(iv), ct:toB64(ct) };
+  }
+  async function decrypt(vault, s){
+    const buf = await crypto.subtle.decrypt({ name:'AES-GCM', iv:fromB64(vault.iv) }, s.key, fromB64(vault.ct));
+    return JSON.parse(new TextDecoder().decode(buf));
+  }
+  const isVault = v => !!v && v.v === 1 && Number.isInteger(v.iter) && ['salt','iv','ct'].every(k => typeof v[k] === 'string');
+
+  // ---------- loading ----------
+  async function fetchRemote(){
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 6000);
+    try {
+      const res = await fetch(DATA_FILE, { cache:'no-store', signal:ctl.signal });
+      if (res.status === 404) return 'missing';
+      if (!res.ok) return 'offline';
+      const v = await res.json();
+      return isVault(v) ? v : 'offline';
+    } catch (e) { return 'offline'; }
+    finally { clearTimeout(timer); }
+  }
+  function show(id){
+    ['offline','unlock','setup','app'].forEach(s => { $(s).hidden = s !== id; });
+    if (id === 'unlock') $('unlockPw').focus();
+  }
+  async function boot(){
+    const got = await fetchRemote();
+    if (typeof got === 'object') {
+      remote = got;
+      try { store.set(CACHE, got); } catch (e) {}
+    } else {
+      const cached = store.get(CACHE);
+      remote = isVault(cached) ? cached : null;
+    }
+    draft = store.get(DRAFT);
+    if (draft && !isVault(draft.vault)) draft = null;
+    if (draft && remote && draft.vault.iv === remote.iv) { draft = null; store.del(DRAFT); }
+
+    const current = draft ? draft.vault : remote;
+    if (!current) return show(got === 'missing' ? 'setup' : 'offline');
+    const saved = await loadKey();
+    if (saved && saved.salt === current.salt && saved.iter === current.iter) {
+      try { data = await decrypt(current, saved); session = saved; return openApp(); } catch (e) {}
+    }
+    show('unlock');
+  }
+  function openApp(){
+    show('app');
+    render();
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) $('search').focus();
+  }
+
+  // Encrypt and keep as draft. Runs in sequence so quick edits cannot overtake each other.
+  let queue = Promise.resolve();
+  function persist(){
+    const snapshot = JSON.parse(JSON.stringify(data)), s = session;
+    queue = queue.then(async () => {
+      const next = { base: draft ? draft.base : (remote ? remote.iv : null), vault: await encrypt(snapshot, s) };
+      store.set(DRAFT, next);
+      draft = next;
+    }).catch(() => alert('Die Änderung konnte auf diesem Gerät nicht gespeichert werden.')).then(renderNotice);
+    return queue;
+  }
+
+  // ---------- links ----------
+  const BLOCKED = ['javascript:','data:','vbscript:','blob:','file:','about:'];
+  function safeUrl(input){
+    let s = String(input).trim();
+    if (!s) return null;
+    const hasScheme = /^(tel|sms|mailto):/i.test(s) || /^[a-z][a-z0-9+-]*:(?!\d+(\/|$))/i.test(s);
+    if (!hasScheme) s = 'https://' + s;
+    try { const u = new URL(s); return BLOCKED.includes(u.protocol) ? null : u; } catch (e) { return null; }
+  }
+  const hostOf = u => (u.hostname || u.protocol.replace(':', '')).replace(/^www\./, '');
+
+  function el(tag, props, ...kids){
+    const n = Object.assign(document.createElement(tag), props || {});
+    n.append(...kids);
+    return n;
+  }
+  function miniBtn(text, label, onclick, disabled){
+    const b = el('button', { type:'button', textContent:text, onclick, disabled:!!disabled });
+    b.setAttribute('aria-label', label);
+    return b;
+  }
+  function move(arr, i, d){ arr.splice(i + d, 0, arr.splice(i, 1)[0]); changed(); }
+  function changed(){ render(); return persist(); }
+
+  function render(){
+    const q = $('search').value.trim().toLowerCase();
+    const list = $('list');
+    list.replaceChildren();
+    let shown = 0;
+    data.groups.forEach((group, g) => {
+      const items = el('ul', { className:'items' });
+      group.links.forEach((link, l) => {
+        const url = safeUrl(link.url);
+        if (!url) return;
+        if (q && !(link.title + ' ' + link.url + ' ' + group.name).toLowerCase().includes(q)) return;
+        shown++;
+        const tile = el('span', { className:'item__tile', textContent:(Array.from(link.title)[0] || '?').toUpperCase() });
+        tile.setAttribute('aria-hidden', 'true');
+        const li = el('li', { className:'item' },
+          el('a', { href:url.href, rel:'noreferrer' }, tile,
+            el('span', { className:'item__text' }, el('b', { textContent:link.title }), el('small', { textContent:hostOf(url) }))));
+        if (editing && !q) li.append(el('div', { className:'mini' },
+          miniBtn('↑', link.title + ' nach vorn', () => move(group.links, l, -1), l === 0),
+          miniBtn('↓', link.title + ' nach hinten', () => move(group.links, l, 1), l === group.links.length - 1),
+          miniBtn('Ändern', link.title + ' ändern', () => openLink({ g, l })),
+          miniBtn('Löschen', link.title + ' löschen', () => {
+            if (!confirm('„' + link.title + '“ löschen?')) return;
+            group.links.splice(l, 1);
+            if (!group.links.length) data.groups.splice(g, 1);
+            changed();
+          })));
+        items.append(li);
+      });
+      if (!items.children.length) return;
+      const head = el('div', { className:'group__head' }, el('h2', { textContent:group.name }));
+      if (editing && !q) head.append(el('div', { className:'mini' },
+        miniBtn('↑', group.name + ' nach oben', () => move(data.groups, g, -1), g === 0),
+        miniBtn('↓', group.name + ' nach unten', () => move(data.groups, g, 1), g === data.groups.length - 1),
+        miniBtn('Umbenennen', group.name + ' umbenennen', () => renameGroup(g))));
+      list.append(el('section', { className:'group' }, head, items));
+    });
+    if (!shown) list.append(el('p', { className:'empty', textContent: q ? 'Kein Link passt zur Suche.'
+      : editing ? 'Noch keine Links. Füge oben den ersten hinzu.' : 'Noch keine Links. Tippe auf „Bearbeiten“, um den ersten hinzuzufügen.' }));
+    $('tools').hidden = !editing;
+    $('editToggle').textContent = editing ? 'Fertig' : 'Bearbeiten';
+    $('editToggle').setAttribute('aria-pressed', String(editing));
+    renderNotice();
+  }
+  function renderNotice(){
+    $('draftNotice').hidden = !draft;
+    if (!draft) return;
+    const conflict = remote && draft.base !== remote.iv;
+    $('discard').hidden = !remote;
+    $('draftText').textContent = conflict
+      ? 'Die veröffentlichte Liste wurde inzwischen auf einem anderen Gerät geändert. Veröffentlichen überschreibt sie mit deinem Stand.'
+      : 'Deine Änderungen sind bisher nur auf diesem Gerät gespeichert.';
+  }
+  function renameGroup(g){
+    const name = (prompt('Name der Kategorie', data.groups[g].name) || '').trim();
+    if (!name || name === data.groups[g].name) return;
+    const same = data.groups.findIndex((x, i) => i !== g && x.name === name);
+    if (same >= 0) { data.groups[same].links.push(...data.groups[g].links); data.groups.splice(g, 1); }
+    else data.groups[g].name = name;
+    changed();
+  }
+
+  const linkForm = $('linkForm');
+  function openLink(at){
+    target = at;
+    linkForm.reset();
+    linkForm.querySelector('.error').textContent = '';
+    $('linkTitle').textContent = at ? 'Link ändern' : 'Link hinzufügen';
+    $('groupNames').replaceChildren(...data.groups.map(x => el('option', { value:x.name })));
+    if (at) {
+      const link = data.groups[at.g].links[at.l];
+      linkForm.elements.url.value = link.url;
+      linkForm.elements.title.value = link.title;
+      linkForm.elements.group.value = data.groups[at.g].name;
+    }
+    $('linkDialog').showModal();
+  }
+  linkForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = linkForm.elements;
+    const url = safeUrl(f.url.value);
+    if (!url) { linkForm.querySelector('.error').textContent = 'Diese Adresse ist ungültig. Beispiel: https://beispiel.de'; return; }
+    const link = { title: f.title.value.trim() || hostOf(url), url: url.href };
+    const name = f.group.value.trim() || 'Allgemein';
+    if (target && data.groups[target.g].name === name) data.groups[target.g].links[target.l] = link;
+    else {
+      if (target) {
+        data.groups[target.g].links.splice(target.l, 1);
+        if (!data.groups[target.g].links.length) data.groups.splice(target.g, 1);
+      }
+      let group = data.groups.find(x => x.name === name);
+      if (!group) data.groups.push(group = { name, links: [] });
+      group.links.push(link);
+    }
+    $('linkDialog').close();
+    changed();
+  });
+
+  // ---------- password forms ----------
+  function onSubmit(form, run){
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = form.querySelector('[type=submit]'), err = form.querySelector('.error'), label = btn.textContent;
+      err.textContent = ''; btn.disabled = true; btn.textContent = 'Einen Moment …';
+      try { const msg = await run(form.elements); if (msg) err.textContent = msg; else form.reset(); }
+      catch (x) { err.textContent = 'Das hat nicht geklappt. Bitte versuche es noch einmal.'; }
+      btn.disabled = false; btn.textContent = label;
+    });
+  }
+  function checkNew(f){
+    if (f.password.value.length < 14) return 'Das Passwort braucht mindestens 14 Zeichen.';
+    if (f.password.value !== f.repeat.value) return 'Die Passwörter stimmen nicht überein.';
+    return '';
+  }
+  onSubmit($('unlockForm'), async f => {
+    const pw = f.password.value;
+    const attempt = async vault => {
+      const s = await deriveSession(pw, vault.salt, vault.iter);
+      try { return { s, d: await decrypt(vault, s) }; } catch (e) { return null; }
+    };
+    let ok = await attempt(draft ? draft.vault : remote);
+    if (!ok && draft && remote && remote.salt !== draft.vault.salt) {
+      // Password was changed on another device while this one still held a draft.
+      ok = await attempt(remote);
+      if (ok) {
+        if (!confirm('Auf diesem Gerät liegen unveröffentlichte Änderungen mit dem alten Passwort. Verwerfen und die veröffentlichte Liste öffnen?'))
+          return 'Gib das alte Passwort ein, um die Änderungen zu öffnen.';
+        draft = null; store.del(DRAFT);
+      }
+    }
+    if (!ok) return 'Das Passwort stimmt nicht.';
+    session = ok.s; data = ok.d;
+    await saveKey(session);
+    openApp();
+  });
+  onSubmit($('setupForm'), async f => {
+    const bad = checkNew(f);
+    if (bad) return bad;
+    session = await newSession(f.password.value);
+    data = { groups: [] };
+    await persist();
+    await saveKey(session);
+    editing = true;
+    openApp();
+  });
+  onSubmit($('pwForm'), async f => {
+    const bad = checkNew(f);
+    if (bad) return bad;
+    session = await newSession(f.password.value);
+    await persist();
+    await saveKey(session);
+    $('pwDialog').close();
+  });
+
+  // ---------- publishing ----------
+  const vaultText = () => JSON.stringify(draft.vault) + '\n';
+  $('publish').addEventListener('click', async () => {
+    await queue;
+    $('ghLink').href = REPO + (remote ? '/edit/main/' + DATA_FILE : '/new/main?filename=' + DATA_FILE);
+    $('ghStep').textContent = remote ? 'Auf GitHub den gesamten Inhalt der Datei durch die Kopie ersetzen.' : 'Auf GitHub die Kopie in die neue Datei einfügen.';
+    $('copyData').textContent = 'Kopieren';
+    $('publishDialog').showModal();
+  });
+  $('copyData').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(vaultText()); $('copyData').textContent = 'Kopiert'; }
+    catch (e) { $('copyData').textContent = 'Kopieren blockiert, bitte herunterladen'; }
+  });
+  $('download').addEventListener('click', () => {
+    const href = URL.createObjectURL(new Blob([vaultText()], { type:'application/json' }));
+    el('a', { href, download:DATA_FILE }).click();
+    setTimeout(() => URL.revokeObjectURL(href), 10000);
+  });
+  $('discard').addEventListener('click', async () => {
+    if (!confirm('Alle unveröffentlichten Änderungen auf diesem Gerät verwerfen?')) return;
+    await queue;
+    store.del(DRAFT);
+    location.reload();
+  });
+
+  // ---------- controls ----------
+  $('retry').addEventListener('click', () => location.reload());
+  $('editToggle').addEventListener('click', () => { editing = !editing; if (editing) $('search').value = ''; render(); });
+  $('addLink').addEventListener('click', () => openLink(null));
+  $('changePw').addEventListener('click', () => { $('pwForm').reset(); $('pwForm').querySelector('.error').textContent = ''; $('pwDialog').showModal(); });
+  $('forget').addEventListener('click', async () => {
+    if (!confirm('Dieses Gerät sperren? Danach brauchst du hier wieder das Passwort.')) return;
+    await queue;
+    try { await dropKey(); } catch (e) { alert('Der Schlüssel konnte nicht gelöscht werden.'); return; }
+    location.reload();
+  });
+  $('search').addEventListener('input', render);
+  $('search').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !e.target.value.trim()) return;
+    const first = $('list').querySelector('a');
+    if (first) first.click();
+  });
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+
+  const themeBtns = Array.from(document.querySelectorAll('.theme-btn'));
+  const themeIds = themeBtns.map(b => b.dataset.themeId);
+  function setTheme(id, save){
+    if (!themeIds.includes(id)) id = themeIds[0];
+    document.documentElement.setAttribute('data-theme', id);
+    themeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeId === id)));
+    if (save) { try { localStorage.setItem('m8-theme-v2', id); } catch (e) {} }
+  }
+  themeBtns.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeId, true)));
+  setTheme(document.documentElement.getAttribute('data-theme'), false);
+
+  boot();
+})();
+</script>
+</body>
+</html>
