@@ -400,9 +400,11 @@
         shown++;
         const tile = el('span', { className:'item__tile', textContent:(Array.from(link.title)[0] || '?').toUpperCase() });
         tile.setAttribute('aria-hidden', 'true');
-        const li = el('li', { className:'item' },
-          el('a', { href:url.href, rel:'noreferrer' }, tile,
-            el('span', { className:'item__text' }, el('b', { textContent:link.title }), el('small', { textContent:hostOf(url) }))));
+        const anchor = el('a', { href:url.href, rel:'noopener noreferrer' }, tile,
+          el('span', { className:'item__text' }, el('b', { textContent:link.title }), el('small', { textContent:hostOf(url) })));
+        // Web pages open in a new tab; tel:, mailto: and app links would only leave an empty one behind.
+        if (/^https?:$/.test(url.protocol)) anchor.target = '_blank';
+        const li = el('li', { className:'item' }, anchor);
         if (editing && !q) li.append(el('div', { className:'mini' },
           miniBtn('↑', link.title + ' nach vorn', () => move(group.links, l, -1), l === 0),
           miniBtn('↓', link.title + ' nach hinten', () => move(group.links, l, 1), l === group.links.length - 1),
